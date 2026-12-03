@@ -3,7 +3,7 @@ local kHurtFadeSeconds = 0.2
 local kRecoverFadeSeconds = 0.5
 local kTracks = {
     overworld = "music/menu",
-    w1 = "music/w1",
+    w1 = "music/w2",
     w2 = "music/w2",
 }
 
