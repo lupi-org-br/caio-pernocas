@@ -49,7 +49,7 @@ function make_pad(pad, start_frame)
             -- use state to find tile id
             local tile_id = states[state].tile
             if tile_id then
-                ui.tile(Sprites.poi.pad.tiles, tile_id, wx, wy)
+                gfx.spr(Sprites.poi.pad.tiles, tile_id + 1, wx, wy)
             end
         end,
     }

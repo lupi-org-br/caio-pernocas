@@ -44,7 +44,7 @@ function make_branch(branch, name)
         end,
         on_frame = function(frame, player, map, camera)
             local sprite_data = Sprites.poi.branch[tostring(math.floor(current_frame))]
-            ui.spr(sprite_data, wx, wy, flipped, false)
+            gfx.spr_ex(sprite_data, 1, wx, wy, flipped)
         end,
     }
 end

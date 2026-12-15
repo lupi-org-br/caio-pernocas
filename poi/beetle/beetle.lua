@@ -77,7 +77,7 @@ function make_beetle(beetle)
             
             if tileset and dead < 5 then
                 local flipped = (acell > 0) and true or false
-                ui.spr(tileset[tostring(tile_frame)], rx, ry, flipped, false)
+                gfx.spr_ex(tileset[tostring(tile_frame)], 1, rx, ry, flipped)
             end
         end,
     }

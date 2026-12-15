@@ -57,13 +57,13 @@ function make_bird(bird)
         on_frame = function(frame, player, map, camera)
             if dead == 0 and player then
                 flipped = (tx < player.box().x) and true or false
-                ui.spr(tileset[tostring(tile_frame)], rx, ry, flipped, false)
+                gfx.spr_ex(tileset[tostring(tile_frame)], 1, rx, ry, flipped)
 
                 if frame % 4 == 0 then
                     P.add_particle(rx + 14 + math.random(4), ry + 14, kParticles.smoke)
                 end
             elseif dead < 5 then
-                ui.spr(tileset[tostring(tile_frame)], rx, ry, flipped, false)
+                gfx.spr_ex(tileset[tostring(tile_frame)], 1, rx, ry, flipped)
             end
         end
     }

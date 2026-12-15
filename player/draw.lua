@@ -14,7 +14,7 @@ function draw_player(ctx, frame, camera)
     local x, y = math.floor(ctx.position.x + 0.5), math.floor(ctx.position.y + 0.5)
     
     if ctx.points ~= ctx.total_points then
-        ui.spr(ctx.tileset, x, y, ctx.looking_back, false)
+        gfx.spr_ex(ctx.tileset, 1, x, y, ctx.looking_back)
     end 
     
     -- Check if player is below screen (death condition)
@@ -52,10 +52,10 @@ function overlay_frame_player(ctx, frame, camera)
         ui.circfill(fx + 10, fy + 10, math.min(60, ctx.win // 6), kColors.purple_dark)
 
         local flipped_player = frame % 60 < 30 and true or false
-        ui.spr(Sprites.player.win.f1, fx - 8, fy, flipped_player, false)
+        gfx.spr_ex(Sprites.player.win.f1, 1, fx - 8, fy, flipped_player)
 
         local ff = 1 + math.floor(math.max(0, math.min(9, (ctx.win - 120) / 8)))
-        ui.spr(Sprites.win["cwin" .. ff], math.max(0, fx - 38), math.max(-2, fy - 42))
+        gfx.spr(Sprites.win["cwin" .. ff], 1, math.max(0, fx - 38), math.max(-2, fy - 42))
 
     else
         if ctx.reset_frames > 0 then

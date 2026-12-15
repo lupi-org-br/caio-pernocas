@@ -29,7 +29,7 @@ function make_spring(data)
             end
         end,
         on_frame = function(frame, player, map, camera)
-            ui.tile(tileset, jump_frames == 0 and 0 or 1, rx, ry)
+            gfx.spr(tileset, jump_frames == 0 and 1 or 2, rx, ry)
         end,
     }
 end
