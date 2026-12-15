@@ -228,20 +228,22 @@ function make_overworld()
 
     local function draw_player(current_frame, tiles)
         if pdir == kPlayerDir.none then
-            gfx.spr(tiles, 25, prx, pry - 7)
+            ui.tile(tiles, 24, prx, pry - 7)
         else
-            local extra, flip_x = 0, false
+            local extra, masking
 
-            if pdir == kPlayerDir.up then
-                extra = 8
+            if pdir == kPlayerDir.down then
+                extra, masking = 0, 0
+            elseif pdir == kPlayerDir.up then
+                extra, masking = 8, 0
             elseif pdir == kPlayerDir.right then
-                extra = 16
+                extra, masking = 16, 0
             elseif pdir == kPlayerDir.left then
-                extra, flip_x = 16, true
+                extra, masking = 16, 1024
             end
 
-            local char = extra + ({ 33, 34, 33, 35 })[1 + (current_frame // 6) % 4]
-            gfx.spr_ex(tiles, char, prx, pry - 6, flip_x)
+            local char = extra + ({ 32, 33, 32, 34 })[1 + (current_frame // 6) % 4]
+            ui.tile(tiles, char + masking, prx, pry - 6)
         end
     end
 
@@ -288,7 +290,7 @@ function make_overworld()
             for x=0, 8 do
                 for y=0, 5 do
                     local df = (current_frame // 2 % 64)
-                    gfx.spr(Sprites.maps.world.pattern, 1, x * 64 - df, y * 64 - df)
+                    ui.spr(Sprites.maps.world.pattern, x * 64 - df, y * 64 - df)
                 end
             end
 

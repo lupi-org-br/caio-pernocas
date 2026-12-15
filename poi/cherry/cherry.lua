@@ -36,7 +36,7 @@ function make_cherry(cherry)
             end
         end,
         on_frame = function(frame, player, map, camera)
-            gfx.spr(Sprites.poi.cherry[tostring(tile_frame)], 1, rx, ry)
+            ui.spr(Sprites.poi.cherry[tostring(tile_frame)], rx, ry)
         end,
     }
 end

@@ -42,8 +42,8 @@ function make_title()
 
             ui.print("Encontre as cerejas !", 112, 50, kColors.yellow)
             ui.print("15 x", 138, 80, kColors.yellow)
-            local cherry_frame = 1 + (frame // 4) % 7
-            gfx.spr(Sprites.poi.cherry, cherry_frame, 160, 70)
+            local cherry_frame = (frame // 4) % 7
+            ui.tile(Sprites.poi.cherry, cherry_frame, 160, 70)
 
             local delta = nil
             if move_to_next > 0 then

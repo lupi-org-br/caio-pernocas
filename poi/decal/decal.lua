@@ -11,7 +11,7 @@ function make_decal(decal, name)
         update_relative_position = update_relative_position,
         before_frame = function(frame, player, map, camera) end,
         on_frame = function(frame, player, map, camera)
-            gfx.spr(sprite_data, 1, rx, ry)
+            ui.spr(sprite_data, rx, ry)
         end,
     }
 end
