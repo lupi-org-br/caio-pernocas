@@ -1,3 +1,12 @@
+function load_map(module_name)
+    local map = require(module_name)
+    local folder = module_name:match("^(.*)%.[^.]*$"):gsub("%.", "/") .. "/"
+    for tileset, image in pairs(map.tilesets) do
+        if not image:find("/", 1, true) then map.tilesets[tileset] = folder .. image end
+    end
+    return map
+end
+
 function DrawTrisFade(current_frame, progress, stage)
     local percent = progress
     local progress = (96 * progress) // 1

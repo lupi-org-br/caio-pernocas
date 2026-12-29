@@ -1,5 +1,5 @@
 function make_map()
-    local data = require(CurrentStage.map_name)
+    local data = load_map(CurrentStage.map_name)
     data.colision.CALLBACKS = {}
     
     local function get_map_size()
@@ -12,7 +12,7 @@ function make_map()
     end
 
     local function draw_foreground(frame, camera)
-        data.tilesets.FG = 'sunny' .. 1 + ((frame // 8) % 4)
+        data.tilesets.FG = 'maps/stages/sunny' .. 1 + ((frame // 8) % 4)
         ui.map(data.foreground)
     end
 

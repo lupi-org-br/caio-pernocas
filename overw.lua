@@ -16,7 +16,7 @@ MapStages = {
 }
 
 function make_overworld()
-    local data = require("maps.world.m")
+    local data = load_map("maps.world.m")
 
     local kPlayerDir = {
         up = 1,
@@ -184,7 +184,7 @@ function make_overworld()
 
     local function update_tileset(frame)
         local f = (6 - math.abs((frame // 12) % 10 - 5))
-        data.tilesets.FG = "fg" .. math.max(2, math.min(6, f))
+        data.tilesets.FG = "maps/world/fg" .. math.max(2, math.min(6, f))
     end 
 
     local function update_camera(current_frame)
