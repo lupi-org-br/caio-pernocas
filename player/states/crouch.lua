@@ -3,7 +3,7 @@ StateCrouch = {}
 function StateCrouch.update(ctx, frame)
     ctx.velocity.x = 0
     
-    if not ui.btn(DOWN, pad_1) then
+    if not input.held(input.DOWN, pad_1) then
         return kPlayerStates.idle
     end
 

@@ -43,9 +43,9 @@ function make_player(map_ref)
 
     _G.action_button_is = function(kind)
         if kind == kState.press then
-            return ui.btn(BTN_Z, pad_1) ~= false
+            return input.held(input.B, pad_1)
         elseif kind == kState.pressed then
-            return ui.btnp(BTN_Z, pad_1) ~= false
+            return input.pressed(input.B, pad_1)
         else
             return false
         end

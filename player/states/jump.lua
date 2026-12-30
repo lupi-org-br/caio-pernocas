@@ -3,10 +3,10 @@ StateJump = {}
 function StateJump.update(ctx, frame)
     ctx.roll_direction = 0
 
-    if ui.btn(LEFT, pad_1) then
+    if input.held(input.LEFT, pad_1) then
         ctx.velocity.x = -kPlayerSpeed
         ctx.looking_back = true
-    elseif ui.btn(RIGHT, pad_1) then
+    elseif input.held(input.RIGHT, pad_1) then
         ctx.velocity.x = kPlayerSpeed
         ctx.looking_back = false
     else

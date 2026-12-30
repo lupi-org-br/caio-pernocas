@@ -1,5 +1,5 @@
 function draw_box(box, camera)
-    ui.draw_rect(box.x, box.y, box.x + box.width, box.y + box.height, false, 4)
+    gfx.rect(box.x, box.y, box.width, box.height, 4)
 end
 
 function check_collision(a, b)

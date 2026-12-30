@@ -108,13 +108,13 @@ function make_overworld()
 
         if pdir == kPlayerDir.none then
             
-            if ui.btn(RIGHT, pad_1) and can_walk_at(ptx + 1, pty) then
+            if input.held(input.RIGHT, pad_1) and can_walk_at(ptx + 1, pty) then
                 psteps, pdir = 16, kPlayerDir.right
-            elseif ui.btn(LEFT, pad_1) and can_walk_at(ptx - 1, pty) then
+            elseif input.held(input.LEFT, pad_1) and can_walk_at(ptx - 1, pty) then
                 psteps, pdir = 16, kPlayerDir.left
-            elseif ui.btn(DOWN, pad_1) and can_walk_at(ptx, pty + 1) then
+            elseif input.held(input.DOWN, pad_1) and can_walk_at(ptx, pty + 1) then
                 psteps, pdir = 16, kPlayerDir.down
-            elseif ui.btn(UP, pad_1) and can_walk_at(ptx, pty - 1) then
+            elseif input.held(input.UP, pad_1) and can_walk_at(ptx, pty - 1) then
                 psteps, pdir = 16, kPlayerDir.up
             end
         end
@@ -228,7 +228,7 @@ function make_overworld()
 
     local function draw_player(current_frame, tiles)
         if pdir == kPlayerDir.none then
-            ui.tile(tiles, 24, prx, pry - 7)
+            gfx.tile(tiles, 24, prx, pry - 7)
         else
             local extra, masking
 
@@ -243,12 +243,12 @@ function make_overworld()
             end
 
             local char = extra + ({ 32, 33, 32, 34 })[1 + (current_frame // 6) % 4]
-            ui.tile(tiles, char + masking, prx, pry - 6)
+            gfx.tile(tiles, char + masking, prx, pry - 6)
         end
     end
 
     local function draw_layer(frame, layer_type, tiles)
-        ui.map(data[layer_type])
+        gfx.map(data[layer_type])
     end
 
     update_map()
@@ -262,7 +262,7 @@ function make_overworld()
         draw = function(current_frame)
             for i = 1, #Palette do
                 local color = Palette[i]
-                ui.palset(i - 1, color)
+                gfx.palette_set(i - 1, color)
             end
 
             pad_1, pad_2 = 0, 0
@@ -270,7 +270,7 @@ function make_overworld()
             update_camera(current_frame)
             update_player()
 
-            if ui.btnp(BTN_Z, pad_1) and not will_fade(current_frame) then
+            if input.pressed(input.B, pad_1) and not will_fade(current_frame) then
                 local ptx, pty = 1 + PMapx // 16, 1 + PMapy // 16
                 print("Entering stage at ", ptx, pty)
                 if is_stage_at(ptx, pty) then
@@ -284,27 +284,27 @@ function make_overworld()
                 end
             end
 
-            ui.cls(kColors.purple_light)
-            ui.clip(0,0,480,270)
+            gfx.clear(kColors.purple_light)
+            gfx.clip(0,0,480,270)
 
             for x=0, 8 do
                 for y=0, 5 do
                     local df = (current_frame // 2 % 64)
-                    ui.spr(Sprites.maps.world.pattern, x * 64 - df, y * 64 - df)
+                    gfx.spr(Sprites.maps.world.pattern, x * 64 - df, y * 64 - df)
                 end
             end
 
-            ui.rectfill(18+6, 18+6, 480-18, 270-18, kColors.purple_dark)
-            ui.clip(20, 20, 480-20*2, 270-20*2)
-            ui.camera(camx, camy)
+            gfx.rect_fill(24, 24, 439, 229, kColors.purple_dark)
+            gfx.clip(20, 20, 480-20*2, 270-20*2)
+            gfx.camera(camx, camy)
 
             local world_tiles = Sprites.maps.world.bg
             local props_tiles = Sprites.maps.world.fg1
             draw_layer(current_frame, 'BG', world_tiles)
             draw_layer(current_frame, 'FG', props_tiles)
 
-            ui.camera()
-            ui.clip()
+            gfx.camera()
+            gfx.clip()
 
             draw_player(current_frame, props_tiles)
             draw_fade(current_frame)

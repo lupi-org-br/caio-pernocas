@@ -20,7 +20,7 @@ local function make_snow_particle(x, y)
         end,
         draw = function(frame)
             local size = 1 + (life / 140 * 3)
-            ui.circfill(cx, cy, size, color)
+            gfx.circ_fill(cx, cy, size, color)
         end,
         alive = function() 
             return life > 0
@@ -37,7 +37,7 @@ local function make_smoke_particle(x, y)
             life = life - 0.04
         end,
         draw = function(frame)
-            ui.circfill(cx // 1, cy // 1, math.floor(life + 0.5), 60)
+            gfx.circ_fill(cx // 1, cy // 1, math.floor(life + 0.5), 60)
         end,
         alive = function() 
             return life > 0
@@ -77,7 +77,7 @@ function make_particles()
 
     local function draw(frame)
 
-        ui.fillp(
+        gfx.pattern(
             0b10101010,
             0b01010101,
             0b10101010,
@@ -92,7 +92,7 @@ function make_particles()
             p.draw(frame)
         end
 
-        ui.fillp()
+        gfx.pattern()
     end
 
     return {

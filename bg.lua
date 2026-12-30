@@ -9,12 +9,12 @@ function make_bg()
             local dy = (math.min(1, (camy / (30 * 16))) * 16) // 1
             local tile_id = 0
 
-            ui.rectfill(0, 0, 480, 270, CurrentStage.bg_tint)
+            gfx.rect_fill(0, 0, 480, 270, CurrentStage.bg_tint)
             local tileset = CurrentStage.bg_down
             
             for x = 0, 32 do
                 tile_id = ((x * 16 + dx) // 16) % 10
-                ui.tile(tileset, tile_id, x * 16 - (dx % 16), 165 - dy)
+                gfx.tile(tileset, tile_id, x * 16 - (dx % 16), 165 - dy)
             end
            
             tileset = CurrentStage.bg_up
@@ -22,7 +22,7 @@ function make_bg()
 
             for x = 0, 32 do
                 tile_id = ((x * 16 + dx) // 16) % 15
-                ui.tile(tileset, tile_id, x * 16 - (dx % 16), 0)
+                gfx.tile(tileset, tile_id, x * 16 - (dx % 16), 0)
             end
         end
     }

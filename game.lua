@@ -39,13 +39,13 @@ function make_game()
 
             for i = 1, #Palette do
                 local color = Palette[i]
-                ui.palset(i - 1, color)
+                gfx.palette_set(i - 1, color)
             end
             
             pad_1, pad_2 = 0,0
             
-            ui.camera(0, 0)
-            ui.clip(0, 0, 480, 270)
+            gfx.camera(0, 0)
+            gfx.clip(0, 0, 480, 270)
 
             for _, v in pairs(assets) do
                 v.before_frame(frame, camera, player, map)
@@ -54,7 +54,7 @@ function make_game()
             bg.on_frame(frame, camera, player, map)
             
             local camx, camy = camera.getxy()
-            ui.camera(camx, camy)
+            gfx.camera(camx, camy)
             
             map.draw_foreground(frame, camera, player, map)
             particles.on_frame(frame, camera, player, map)
@@ -62,7 +62,7 @@ function make_game()
             pois.on_frame(frame, camera, player, map)
             map.draw_overlay(frame, camera, player, map)
             
-            ui.camera(0, 0)
+            gfx.camera(0, 0)
             
             hud.on_frame(frame, camera, player, map)
             player.overlay().on_frame(frame, camera, player, map)
@@ -90,7 +90,7 @@ local function draw()
     Scene.draw(Frame)
 
     if LOG then
-        ui.print(LOG, 64, 64, 5)
+        gfx.text(LOG, 64, 64, 5)
         LOG = nil
     end
 end

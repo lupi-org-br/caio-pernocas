@@ -8,11 +8,11 @@ function StateEdge.update(ctx, frame)
         ctx.on_ground = false
         call_event_listeners(ctx, kPlayerEvents.jumped)
         return kPlayerStates.jump
-    elseif ui.btn(LEFT, pad_1) then
+    elseif input.held(input.LEFT, pad_1) then
         ctx.velocity.x = -kPlayerSpeed
         ctx.looking_back = true
         return kPlayerStates.run
-    elseif ui.btn(RIGHT, pad_1) then
+    elseif input.held(input.RIGHT, pad_1) then
         ctx.velocity.x = kPlayerSpeed
         ctx.looking_back = false
         return kPlayerStates.run

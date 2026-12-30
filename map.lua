@@ -13,12 +13,12 @@ function make_map()
 
     local function draw_foreground(frame, camera)
         data.tilesets.FG = 'maps/stages/sunny' .. 1 + ((frame // 8) % 4)
-        ui.map(data.foreground)
+        gfx.map(data.foreground)
     end
 
     local function draw_overlay(frame, camera)
         if data.overlay then
-            ui.map(data.overlay)
+            gfx.map(data.overlay)
         end
     end
 
